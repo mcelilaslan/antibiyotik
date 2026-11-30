@@ -854,8 +854,7 @@ const DRUG_DATA = [
       "Metrolynx",
       "Neofleks",
       "Nidazol",
-      "Polgyl",
-      "Turkfleks"
+      "Polgyl"
     ],
     "kapsama": [
       "Anaerob"
