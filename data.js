@@ -850,9 +850,11 @@ const DRUG_DATA = [
       "Fladazol",
       "Flagyl",
       "Laronium",
+      "Metrazol",
       "Metrolynx",
       "Neofleks",
       "Nidazol",
+      "Polgyl",
       "Turkfleks"
     ],
     "kapsama": [
