@@ -852,7 +852,6 @@ const DRUG_DATA = [
       "Laronium",
       "Metrazol",
       "Metrolynx",
-      "Neofleks",
       "Nidazol",
       "Polgyl"
     ],
