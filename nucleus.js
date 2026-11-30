@@ -258,6 +258,16 @@
     if (backdrop) backdrop.remove();
   }
 
+  function closeKulturCard() {
+    if (document.getElementById("kt-panel") && typeof window.__ktToggle === "function") {
+      try { window.__ktToggle(); } catch (e) {}
+    }
+  }
+
+  function yieldToKulturCard() {
+    if (document.getElementById("abx-info-panel") && document.getElementById("kt-panel")) closePanel();
+  }
+
   function openPanel(drug) {
     var backdrop = document.getElementById("abx-panel-backdrop");
     if (!backdrop) {
@@ -277,6 +287,7 @@
       document.body.appendChild(panel);
     }
 
+    closeKulturCard();
     panel.innerHTML = panelHtml(drug);
 
     if (HAS_POPOVER) {
@@ -494,11 +505,13 @@
   document.addEventListener("keydown", onEscape, true);
 
   var timer = null;
+  var conflictTimer = setInterval(yieldToKulturCard, 100);
   var disposed = false;
 
   window.__abxDispose = function () {
     disposed = true;
     if (timer) clearInterval(timer);
+    clearInterval(conflictTimer);
     ["pointerdown", "pointerup", "mousedown", "mouseup", "click"].forEach(function (type) {
       window.removeEventListener(type, guardPanelEvent, true);
     });
